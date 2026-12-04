@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hope conversation cards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: authentic, welcoming, warm; a friend handing you a good question.
+   IDEA: the Hope "This is Hope. This is Home." mark; conversations move from Hello to Closer to Home.
+   PICTURE: three brush swooshes like the logo's underline, stacked as the depth picker, beside a big question card.
+   COLOUR and TYPE: Space Blue field, Hope Red accent, white; Museo Sans with Nunito Sans fallback, sentence case.
+   LAYOUT: logo header, then card + swoosh picker as one composition, tabs for session builder, saved and browse. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf8f1,#151413);--ink:light-dark(#1a1a1a,#f3efe6);--mute:light-dark(#555555,#a9a49a);
+--card:light-dark(#ffffff,#211f1d);--line:light-dark(#cfc6b4,#3a3632);
+--forest:#1a1a1a;--forest2:#333333;--leaf:#9b2226;--coral:#9b2226;
+--l:#ffffff;--b:#cfc6b4;--r:#9b2226}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Museo Sans','Nunito Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:900;font-family:'Museo Sans','Nunito Sans',sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.band{padding:clamp(20px,3vw,40px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--forest);color:#fff}
+.top{display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}
+.brand{display:flex;align-items:center;gap:12px}
+.brand{gap:10px;flex-direction:column;align-items:center}.brand h1{font-size:clamp(26px,3.4vw,36px)}
+.brand p{margin:2px 0 0;color:#efe9dc;font-size:15px}
+nav{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+nav a{color:#efe9dc;text-decoration:none;padding:10px 16px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center;gap:8px;font-weight:500}
+nav a[aria-current=page]{background:#fff;color:var(--forest)}
+nav .n{font-size:13px;background:var(--coral);color:#fff;border-radius:999px;padding:0 7px;min-width:20px;text-align:center}
+.stage{background:#efe9dc;color:#1a1a1a;border-bottom:1px solid #cfc6b4;padding-top:clamp(24px,4vw,44px)}
+.play,.setup{max-width:720px;margin:0 auto;text-align:center}
+.play[hidden],.setup[hidden],.stage[hidden]{display:none}
+.setup{display:grid;gap:14px;padding:12px 0 24px}
+.sh{font-size:clamp(32px,5vw,48px);margin:0}
+.sstep{margin:10px 0 0;font-weight:700;font-size:18px}
+.players #pN{font-size:40px;min-width:56px}
+.players .pbtn{width:56px;height:56px;font-size:28px}
+#editPlayers{margin-bottom:18px}
+.turn{font-size:clamp(19px,2.4vw,24px);margin:0 0 26px;color:#555;font-weight:600}.turn b{color:#1a1a1a;font-weight:900}
+.deck{position:relative;margin:0 auto;max-width:640px}
+.deck::before{content:"";position:absolute;inset:4% -2% -4% 2%;background:#9b2226;opacity:.9;border-radius:34px;transform:rotate(4deg)}
+.qcard{position:relative;background:#1a1a1a;color:#fff;border-radius:34px;padding:18px clamp(16px,3vw,28px);min-height:360px;display:flex;flex-direction:column;gap:12px;box-shadow:0 30px 50px -28px #0009}
+.ctop{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tags{justify-content:center;display:flex;flex-wrap:wrap;gap:8px}
+.tag{font-size:14px;font-weight:700;padding:4px 12px;border-radius:999px;background:#ffffff1a;color:#efe9dc}
+.tag.d{background:var(--dc);color:var(--dt,#1a1a1a)}
+.q{font-family:'Museo Sans','Nunito Sans',sans-serif;font-size:clamp(26px,4vw,40px);line-height:1.18;font-weight:900;flex:1;display:flex;align-items:center;justify-content:center;text-wrap:balance;margin:0 auto;max-width:22ch;padding:8px 0}
+.q.in{animation:rise .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@media(prefers-reduced-motion:reduce){.q.in{animation:none}}
+.cnav{display:flex;justify-content:space-between;padding:0 6%}
+.qcard .cbtn{color:#ffffffa6;width:48px;height:48px}.qcard .cbtn:hover{color:#fff;background:#ffffff14}
+.qcard .cbtn svg{width:26px;height:26px}
+.qcard .cbtn[aria-pressed=true] svg{fill:#fff;stroke:#fff}
+.go{display:flex;align-items:center;justify-content:center;gap:clamp(4px,2vw,18px);margin:44px 0 36px}
+.deco{width:clamp(56px,10vw,90px);height:auto;flex:none}
+.talk{background:#9b2226;color:#fff;border:0;border-radius:999px;font-weight:900;font-size:clamp(24px,3.4vw,32px);padding:16px clamp(36px,6vw,64px);min-height:64px;box-shadow:0 14px 24px -14px #000a}
+.talk:hover{background:#7f1b1f}.talk:active{transform:translateY(2px)}
+.dh{font-size:22px;margin:0 0 16px}
+.zones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,3vw,36px);max-width:560px;margin:0 auto}
+.zone{background:none;border:0;color:#1a1a1a;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px;border-radius:20px}
+.circ{width:clamp(84px,18vw,124px);aspect-ratio:1;border-radius:50%;border:3px solid #1a1a1a;display:grid;place-items:center;color:#1a1a1a;transition:background .2s,color .2s;margin-bottom:8px}
+.zone:hover .circ{background:#ffffff}
+.zone.on .circ{background:#1a1a1a;color:#fff}
+.di{width:52%;height:auto;max-height:60%}
+.zn{font-weight:900;font-size:18px}.zs{font-size:13px;color:#555}
+.filters{display:grid;gap:14px;margin-top:30px}
+.row{justify-content:center;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row b{font-size:15px;font-weight:700;width:100%;text-align:center}
+.players .pbtn{background:#fff;color:#1a1a1a;box-shadow:inset 0 0 0 1.5px #cfc6b4;font-size:22px;font-weight:700}
+#pN{font-weight:900;font-size:20px;min-width:24px}
+.chip{min-height:44px;padding:8px 16px;border-radius:999px;border:0;background:#fff;color:#1a1a1a;font-weight:600;font-size:15px;box-shadow:inset 0 0 0 1.5px #cfc6b4}
+.chip[aria-pressed=true]{background:#1a1a1a;color:#fff;box-shadow:none}
+.count{font-size:14px;color:#555;text-align:center;margin:0}
+.names{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;max-width:620px;margin:0 auto;width:100%}
+.names input{min-height:44px;font:600 16px 'Nunito Sans',sans-serif;padding:8px 14px;border-radius:999px;border:0;box-shadow:inset 0 0 0 1.5px #cfc6b4;background:#fff;color:#1a1a1a;text-align:center;width:100%}
+.names input::placeholder{color:#767676}
+.btn{min-height:46px;padding:10px 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-weight:600;display:inline-flex;align-items:center;gap:8px}
+.btn:hover{border-color:var(--mute)}
+.btn.pri{background:var(--coral);border-color:var(--coral);color:#fff;padding-inline:26px}
+section[hidden]{display:none}
+.panel{background:var(--card);border-radius:24px;padding:clamp(18px,3vw,32px);border:1px solid var(--line)}
+.panel{max-width:820px;margin-inline:auto}
+.sset{position:sticky;top:0;z-index:2;background:var(--card);padding:12px 0 14px;border-bottom:1px solid var(--line)}.sset .slider{margin:10px 0 0}.sset .big{font-size:clamp(26px,3.4vw,36px)}.sset .ck{min-height:40px}.sset .bar{margin-top:6px}.panel h2{font-size:clamp(28px,3vw,36px);margin-bottom:6px}
+.lead{color:var(--mute);margin:0 0 18px;max-width:62ch}
+.seg{display:inline-flex;background:var(--bg);border-radius:999px;padding:4px;gap:4px}
+.seg button{border:0;background:none;min-height:40px;padding:6px 16px;border-radius:999px;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--forest);color:#fff}
+.slider{margin:22px 0 8px;max-width:560px}
+.slider input{width:100%;accent-color:var(--coral);height:32px}
+.ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+.big{font-family:'Museo Sans','Nunito Sans',sans-serif;font-size:clamp(32px,4vw,48px);font-weight:700;white-space:nowrap}
+.big small{font:500 16px 'Nunito Sans',sans-serif;color:var(--mute)}
+label.ck{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:500}
+label.ck input{width:20px;height:20px;accent-color:var(--coral)}
+ol.list,ul.list{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
+.list li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 16px;border-radius:16px;background:var(--bg)}
+.list .num{font-family:'Museo Sans','Nunito Sans',sans-serif;font-weight:700;font-size:20px;color:var(--mute);width:28px;text-align:right}
+.list .pill{box-shadow:inset 0 0 0 1.5px #0003;width:12px;height:12px;border-radius:50%;display:block;margin:0 8px}
+.list .t{font-size:17px}
+.list .m{font-size:13px;color:var(--mute)}
+.icon{width:44px;height:44px;border-radius:50%;border:0;background:none;display:grid;place-items:center}
+.icon svg{width:22px;height:22px}
+.icon[aria-pressed=true] svg{fill:var(--coral);stroke:var(--coral)}
+.icon:hover{background:var(--line)}
+.players .pbtn:hover{background:#fbf8f1}
+.empty{padding:28px;text-align:center;color:var(--mute);border:2px dashed var(--line);border-radius:18px;margin-top:18px}
+.search{width:100%;max-width:520px;min-height:48px;font-size:16px;padding:10px 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+footer{color:var(--mute);font-size:14px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);opacity:0;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:500;transition:.25s;pointer-events:none;z-index:9}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.legend{max-width:820px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.legend div{padding:16px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.legend h3{font-size:20px;display:flex;align-items:center;gap:8px}
+.lp{width:14px;height:14px;border-radius:50%;display:inline-block}
+.legend p{margin:6px 0 0;color:var(--mute);font-size:15px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.legend{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.zs{display:none}.qcard{min-height:300px}.row b{width:100%}.btn{padding-inline:14px}.list li{grid-template-columns:auto minmax(0,1fr) auto;gap:8px;padding:12px}}
+</style>
+</head>
+<body>
+<header class="band" style="padding-bottom:12px">
+ <div class="wrap top">
+  <div class="brand">
+   <img src="logo.png" alt="This is Hope. This is Home." width="320" height="132" style="width:clamp(220px,40vw,320px);height:auto">
+   <div><p>Hello, we'd love to get to know you!</p></div>
+  </div>
+  <nav aria-label="Sections">
+   <a href="#draw" data-v="draw">Draw a card</a>
+   <a href="#session" data-v="session">Guided session</a>
+   <a href="#saved" data-v="saved">Saved <span class="n" id="savedN">0</span></a>
+   <a href="#browse" data-v="browse">All questions</a>
+  </nav>
+ </div>
+</header>
+
+<div class="stage band">
+ <div class="setup" id="setup">
+  <h2 class="sh">Who's playing?</h2>
+  <p class="sstep">Step 1: how many players?</p>
+  <div class="row players"><button class="icon pbtn" id="pMinus" aria-label="Fewer players">−</button><span id="pN">2</span><button class="icon pbtn" id="pPlus" aria-label="More players">+</button></div>
+  <p class="sstep">Step 2: add your names</p>
+  <div class="names" id="names"></div>
+  <p class="count">Names are optional. They stay in this browser tab only and are cleared when you close it.</p>
+  <div class="row"><button class="talk" id="start">Start</button></div>
+  <div class="row"><button class="chip" id="clearNames">Clear names</button></div>
+ </div>
+ <div class="play" id="play" hidden>
+  <div class="row"><button class="chip" id="editPlayers">Change players</button></div>
+  <p class="turn" id="turn"><b>Player 1</b> asks <b>Player 2</b>:</p>
+  <div class="deck">
+   <article class="qcard" id="qcard" aria-live="polite">
+    <div class="ctop">
+     <button class="icon cbtn" id="copy" aria-label="Copy question"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></button>
+     <div class="tags"><span class="tag d" id="qDepth">Hello</span><span class="tag" id="qCat">Friends</span></div>
+     <button class="icon cbtn" id="save" aria-pressed="false" aria-label="Save question"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>
+    </div>
+    <p class="q in" id="qText">Pick a depth and a topic, then draw a card.</p>
+    <div class="cnav">
+     <button class="icon cbtn" id="prev" aria-label="Previous question"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+     <button class="icon cbtn" id="shuffle" aria-label="Shuffle the deck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h3.5c3 0 4.5 1.5 6 5s3 5 6 5H21M3 17h3.5c1.6 0 2.8-.5 3.8-1.5M14.7 8.5c1-1 2.2-1.5 3.8-1.5H21M18 4l3 3-3 3M18 14l3 3-3 3"/></svg></button>
+     <button class="icon cbtn" id="next" aria-label="Next question"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </div>
+   </article>
+  </div>
+  <div class="go">
+   <svg class="deco" viewBox="0 0 90 60" aria-hidden="true"><path d="M6 70 C60 40 170 18 270 14 C300 13 330 14 338 22 C344 30 330 36 312 35 C210 32 100 46 12 74 C2 77 0 74 6 70 Z" transform="translate(4 18) scale(.2)" fill="#9b2226"/><ellipse cx="76" cy="16" rx="7" ry="6" fill="#1a1a1a" transform="rotate(-25 76 16)"/><ellipse cx="60" cy="44" rx="4" ry="3.4" fill="#9b2226"/></svg>
+   <button class="talk" id="draw2">Let's talk</button>
+   <svg class="deco" viewBox="0 0 90 60" aria-hidden="true"><ellipse cx="14" cy="16" rx="4" ry="3.4" fill="#9b2226"/><path d="M6 70 C60 40 170 18 270 14 C300 13 330 14 338 22 C344 30 330 36 312 35 C210 32 100 46 12 74 C2 77 0 74 6 70 Z" transform="translate(16 26) scale(.2)" fill="#1a1a1a"/><ellipse cx="80" cy="44" rx="7" ry="6" fill="#9b2226" transform="rotate(-25 80 44)"/></svg>
+  </div>
+  <h2 class="dh">Question depth</h2>
+  <div class="zones" role="group" aria-label="Question depth">
+   <button class="zone" data-d="l"><span class="circ"><svg viewBox="0 -6 362 90" aria-hidden="true" fill="currentColor" class="di"><path d="M6 70 C60 40 170 18 270 14 C300 13 330 14 338 22 C344 30 330 36 312 35 C210 32 100 46 12 74 C2 77 0 74 6 70 Z" transform="translate(0 0)"/></svg></span><span class="zn">Hello</span><span class="zs">light small talk</span></button>
+   <button class="zone" data-d="b"><span class="circ"><svg viewBox="0 -6 362 134" aria-hidden="true" fill="currentColor" class="di"><path d="M6 70 C60 40 170 18 270 14 C300 13 330 14 338 22 C344 30 330 36 312 35 C210 32 100 46 12 74 C2 77 0 74 6 70 Z" transform="translate(0 0)"/><path d="M6 70 C60 40 170 18 270 14 C300 13 330 14 338 22 C344 30 330 36 312 35 C210 32 100 46 12 74 C2 77 0 74 6 70 Z" transform="translate(0 44)"/></svg></span><span class="zn">Closer</span><span class="zs">opening up</span></button>
+   <button class="zone" data-d="r"><span class="circ"><svg viewBox="0 -6 362 178" aria-hidden="true" fill="currentColor" class="di"><path d="M6 70 C60 40 170 18 270 14 C300 13 330 14 338 22 C344 30 330 36 312 35 C210 32 100 46 12 74 C2 77 0 74 6 70 Z" transform="translate(0 0)"/><path d="M6 70 C60 40 170 18 270 14 C300 13 330 14 338 22 C344 30 330 36 312 35 C210 32 100 46 12 74 C2 77 0 74 6 70 Z" transform="translate(0 44)"/><path d="M6 70 C60 40 170 18 270 14 C300 13 330 14 338 22 C344 30 330 36 312 35 C210 32 100 46 12 74 C2 77 0 74 6 70 Z" transform="translate(0 88)"/><ellipse cx="346" cy="10" rx="13" ry="11" transform="rotate(-25 346 10)"/></svg></span><span class="zn">Home</span><span class="zs">deep and honest</span></button>
+  </div>
+  <div class="filters">
+   <div id="depthRow" style="display:none"></div>
+   <div class="row" id="catRow"><b>Topic</b></div>
+   <div class="count" id="poolN"></div>
+  </div>
+ </div>
+</div>
+
+<main class="band">
+ <div class="wrap">
+  <section id="v-draw">
+   <div class="legend">
+    <div><h3><span class="lp" style="background:#fff;box-shadow:inset 0 0 0 2px var(--mute)"></span>Hello</h3><p>Easy, playful questions for warming up, new groups and first meetings.</p></div>
+    <div><h3><span class="lp" style="background:var(--b)"></span>Closer</h3><p>Questions that reach a little further: values, stories, hopes and the people who shaped us.</p></div>
+    <div><h3><span class="lp" style="background:var(--r)"></span>Home</h3><p>Slow, honest questions for people you trust. Leave room for silence, and let anyone pass on a question.</p></div>
+   </div>
+  </section>
+
+  <section id="v-session" class="panel" hidden>
+   <h2>Guided session</h2>
+   <p class="lead">Guided session builds a ready-made set of questions for you. Choose how much time you have, from 5 to 60 minutes, or how many questions you want, from 3 to 20. With Ease in on, questions start at Hello and move through Closer to Home. With it off, every question stays at the depth you picked.</p>
+   <div class="sset">
+   <div class="seg" role="group" aria-label="Build by"><button id="byTime" aria-pressed="true">By time</button><button id="byNum" aria-pressed="false">By number</button></div>
+   <div class="slider">
+    <div class="big" id="sVal">15 <small>minutes</small></div>
+    <input type="range" id="sRange" min="0" max="6" step="1" value="2" aria-label="Session length">
+    <div class="ticks" id="sTicks"></div>
+   </div>
+   <label class="ck"><input type="checkbox" id="ease" checked> Ease in: go from Hello to Closer to Home (uses all three depths)</label>
+   <div class="bar"><button class="btn pri" id="gen">Make my session</button><button class="btn" id="copyS" hidden>Copy list</button></div>
+   </div>
+   <ol class="list" id="sList"></ol>
+  </section>
+
+  <section id="v-saved" class="panel" hidden>
+   <h2>Saved questions</h2>
+   <p class="lead">Your favourites are kept only in this browser on this device. Nothing is sent anywhere.</p>
+   <div class="bar"><button class="btn" id="copySaved">Copy all</button><button class="btn" id="clearSaved">Clear all</button><button class="btn" id="undo" hidden>Undo</button></div>
+   <ul class="list" id="savedList"></ul>
+  </section>
+
+  <section id="v-browse" class="panel" hidden>
+   <h2>All questions</h2>
+   <p class="lead">Filtered by the depth and topics above. Tap the heart to save one.</p>
+   <input class="search" id="search" type="search" placeholder="Search questions" aria-label="Search questions">
+   <ul class="list" id="allList"></ul>
+  </section>
+ </div>
+</main>
+
+<footer class="band"><div class="wrap">These cards ask for no sign-in and collects no personal data. Saved questions stay in your own browser. A good rule for every table: anyone can pass on any question.</div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const D={l:{n:'Hello',c:'#ffffff',t:'#1a1a1a'},b:{n:'Closer',c:'#cfc6b4',t:'#1a1a1a'},r:{n:'Home',c:'#9b2226',t:'#ffffff'}};
+const C={friends:'Friends',family:'Family',dating:'Dating',couples:'Couples',faith:'Faith',work:'Work',fun:'Just for fun',self:'Self reflection'};
+const RAW={
+friends:{l:["What's the best thing you've eaten this week?","If we had a free Saturday with zero plans, how would you fill it?","What's a show or podcast you'd recommend to me right now?","Which hawker or café order could you have every day?","What's a small thing that made you laugh recently?","What's your go-to karaoke song?"],
+b:["What's something you've changed your mind about in the last few years?","What's a friendship habit you'd like us to start?","Who has shaped the way you treat people?","What's a skill you secretly want to learn?","When do you feel most like yourself?","What's a memory of us that you come back to?"],
+r:["When have you felt most supported by a friend, and what did they do?","Is there something you've wanted to tell me but haven't found the moment?","What do you need more of from your friendships in this season?","What's a fear you rarely say out loud?","How have you changed since we first met?","What would you want me to remember if you were going through a hard time?"]},
+family:{l:["What's a family recipe you hope never disappears?","Which festive tradition do you look forward to most?","What's the funniest story from a family trip?","Who in the family is the best storyteller?","What was your favourite toy or game growing up?","What's one thing our family is surprisingly good at?"],
+b:["What did you learn from your parents that you only appreciated later?","What was home like when you were my age?","Which family member do you think you're most like?","What tradition would you like to start with us?","What's a value you hope gets passed down?","When have you felt really proud of this family?"],
+r:["Is there something from the past you wish we talked about more openly?","What's a hurt you've forgiven, and how did you get there?","What do you hope we'll say about you one day?","When did you feel most understood by someone in the family?","What do you wish you'd known about family when you were younger?","How can I show up for you better this year?"]},
+dating:{l:["What's your idea of a perfect lazy Sunday?","Beach, mountains or city break?","What's the last song you had on repeat?","What's a food you'll never order again?","What's something you're a little nerdy about?","What were you like at twelve?"],
+b:["What does a good friendship look like to you?","What's something people often misunderstand about you?","How do you like to recharge after a long week?","What's a dream you're quietly working towards?","How do you show care to the people you love?","What role does faith or meaning play in your life?"],
+r:["What did your parents' relationship teach you about love?","What makes you feel truly safe with someone?","What past disappointment shaped how you approach relationships?","How do you handle conflict when it really matters?","What's something you're still learning to accept about yourself?","What would a life well lived look like for you?"]},
+couples:{l:["What's a date we should do again?","What made you smile about me this week?","If we could teleport anywhere for dinner tonight, where would we go?","What's our funniest inside joke?","What song reminds you of us?","What's a tiny habit of mine you secretly like?"],
+b:["When did you first feel we were a team?","What's one way I could make your weekdays easier?","What are you looking forward to with us this year?","What's something new you'd like us to try together?","How do you feel most loved by me lately?","What's a decision we made that you're glad about?"],
+r:["Is there anything you've been carrying alone that you'd like to share?","When do you feel distant from me, and what helps us reconnect?","What's a hope for our future you haven't said out loud?","How could we disagree more kindly?","What do you need from me in this season?","What does commitment mean to you now, compared to when we started?"]},
+faith:{l:["What's a worship song that's been stuck in your head?","Who first talked to you about faith?","What's your favourite Bible story to tell kids?","Where do you find it easiest to pray?","What's a verse you know by heart?","What's a church memory that still makes you laugh?"],
+b:["How has your faith grown in the past year?","Which person in the Bible do you relate to most, and why?","What spiritual habit has helped you most?","How do you sense God in everyday life?","What question about faith have you been thinking about lately?","Who has shown you what faith looks like in real life?"],
+r:["When did God feel distant, and what carried you through?","What's a prayer you're still waiting on?","Where do you find it hardest to trust God right now?","How has grace changed the way you see yourself?","What's a doubt you've wrestled with, and where are you with it now?","What might God be inviting you into this season?"]},
+work:{l:["What was your very first job?","Coffee, tea or kopi to start the day?","What's a tool or app you can't work without?","What's the most unusual job you've heard of?","What's your ideal lunch break?","What's the best work tip someone gave you early on?"],
+b:["What part of your work gives you energy?","Who was the best boss or mentor you've had, and why?","What's a mistake that taught you something useful?","What does a good day at work look like for you?","What skill would you like to grow next?","How do you like to receive feedback?"],
+r:["What would you try if you weren't afraid of failing?","When have you felt your work truly mattered?","What's something about work you're carrying that people don't see?","How do you keep your worth separate from your output?","What would you change about how our team works together?","What do you want your work to leave behind?"]},
+fun:{l:["Would you rather fly or breathe underwater?","What's the most useless talent you have?","If animals could talk, which would be the rudest?","Pineapple on pizza: yes or no? Defend it.","If your life had a theme song, what would it be?","What's the strangest thing you've ever eaten?"],
+b:["If you could master any skill overnight, what would you pick?","Which fictional world would you live in?","What hobby would you pick up with unlimited time?","What would your perfect day look like from start to finish?","What's the best life advice hidden in a movie?","Which decade would you visit for a week?"],
+r:["If you could relive one day of your life, which would it be and why?","What would your younger self be surprised by about you now?","What's a risk you're glad you took?","If you had one year left, what would you do differently?","What have you been putting off that would bring you joy?","What's a moment you wish you could tell someone thank you for?"]},
+self:{l:["What's one small win from today?","What's on your mind right now?","What did you enjoy as a child that you still enjoy?","What's a place that calms you down?","What's your favourite way to spend an evening alone?","What are you looking forward to this week?"],
+b:["What season of life do you feel you're in?","What are you learning about yourself lately?","What do you want to say yes to more often?","What drains you, and what refills you?","What's a habit you're proud of building?","Who do you go to when you need advice?"],
+r:["What would you tell your younger self about a hard year?","What are you most grateful for that you rarely mention?","Where do you need rest rather than effort?","What belief about yourself are you ready to let go of?","What are you hoping for that feels too big to say?","When do you feel most at peace?"]}};
+const ALL=[];for(const c in RAW)for(const d in RAW[c])RAW[c][d].forEach((t,i)=>ALL.push({id:c+'-'+d+i,c,d,t}));
+const byId=Object.fromEntries(ALL.map(q=>[q.id,q]));
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const store={get(k,f){try{const v=localStorage.getItem('rootwise-'+k);return v?JSON.parse(v):f}catch(e){return f}},set(k,v){try{localStorage.setItem('rootwise-'+k,JSON.stringify(v))}catch(e){}}};
+let depths=new Set(store.get('depths',['l']).slice(0,1)),cats=new Set(store.get('cats',[])),saved=store.get('saved',[]).filter(id=>byId[id]);
+let players=Math.min(8,Math.max(2,store.get('players',2))),turn=0;
+let names=[];try{names=JSON.parse(sessionStorage.getItem('rootwise-names')||'[]')}catch(e){}
+const saveNames=()=>{try{sessionStorage.setItem('rootwise-names',JSON.stringify(names))}catch(e){}};
+const nm=i=>(names[i]||'').trim()||'Player '+(i+1);
+const renderTurn=()=>{$('#pN').textContent=players;$('#turn').innerHTML=`<b>${esc(nm(turn%players))}</b> asks <b>${esc(nm((turn+1)%players))}</b>:`};
+const ss=(k,v)=>{try{v===undefined?sessionStorage.removeItem(k):sessionStorage.setItem(k,v)}catch(e){}};
+const showSetup=()=>{$('#setup').hidden=false;$('#play').hidden=true;ss('rootwise-started')};
+const startPlay=()=>{$('#setup').hidden=true;$('#play').hidden=false;ss('rootwise-started','1');turn=0;renderTurn();$('#play').scrollIntoView({block:'start'})};
+const renderNames=()=>{$('#names').innerHTML=Array.from({length:players},(_,i)=>`<input data-n="${i}" maxlength="24" placeholder="Player ${i+1}" aria-label="Name of player ${i+1}" value="${esc(names[i]||'')}">`).join('')};
+let hist=[],pos=-1,deck=[],sessionMode='time',lastSession=[],undoBuf=null;
+const HEART='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),1600)};
+const pool=()=>ALL.filter(q=>depths.has(q.d)&&(!cats.size||cats.has(q.c)));
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+function chips(){
+ $('#depthRow').innerHTML='<b>Depth</b>'+Object.entries(D).map(([k,v])=>`<button class="chip" data-d="${k}" aria-pressed="${depths.has(k)}"><span class="sw" style="background:${v.c}"></span>${v.n}</button>`).join('');
+ $('#catRow').innerHTML='<b>Topic</b>'+`<button class="chip" data-c="" aria-pressed="${!cats.size}">All topics</button>`+Object.entries(C).map(([k,v])=>`<button class="chip" data-c="${k}" aria-pressed="${cats.has(k)}">${v}</button>`).join('');
+ document.querySelectorAll('.zone').forEach(z=>{const on=depths.has(z.dataset.d);z.classList.toggle('on',on);z.setAttribute('aria-pressed',on);z.setAttribute('aria-label',D[z.dataset.d].n+' depth')});
+ const n=pool().length;$('#poolN').textContent=n+' questions match your picks';
+ store.set('depths',[...depths]);store.set('cats',[...cats]);
+}
+function toggleDepth(d){depths=new Set([d]);deck=[];hist=hist.slice(0,pos+1);chips();renderLists();draw()}
+function show(q,anim){
+ const c=$('#qcard');c.style.setProperty('--dc',D[q.d].c);c.style.setProperty('--dt',D[q.d].t);
+ $('#qDepth').textContent=D[q.d].n;$('#qCat').textContent=C[q.c];
+ const t=$('#qText');t.textContent=q.t;if(anim){t.classList.remove('in');void t.offsetWidth;t.classList.add('in')}
+ const s=saved.includes(q.id);$('#save').setAttribute('aria-pressed',s);$('#save').setAttribute('aria-label',s?'Remove from saved':'Save question');
+}
+function draw(){
+ if(pos<hist.length-1){pos++;return show(byId[hist[pos]],true)}
+ const p=pool();if(!p.length)return;
+ if(!deck.length)deck=shuffle(p.map(q=>q.id)).filter(id=>id!==hist[pos]);
+ const id=deck.pop();hist.push(id);pos=hist.length-1;show(byId[id],true);if(hist.length>1){turn=(turn+1)%players}renderTurn();
+}
+function back(){if(pos>0){pos--;show(byId[hist[pos]],true)}else toast('This is your first card')}
+function toggleSave(id){
+ const i=saved.indexOf(id);if(i>=0)saved.splice(i,1);else saved.unshift(id);
+ store.set('saved',saved);toast(i>=0?'Removed from saved':'Saved');
+ if(hist[pos])show(byId[hist[pos]]);renderLists();
+}
+function item(q,i){const s=saved.includes(q.id);return `<li>${i!=null?`<span class="num">${i+1}</span>`:`<span class="pill" style="background:${D[q.d].c}" title="${D[q.d].n}"></span>`}<div><div class="t">${esc(q.t)}</div><div class="m">${D[q.d].n} · ${C[q.c]}</div></div><button class="icon" data-s="${q.id}" aria-pressed="${s}" aria-label="${s?'Remove from saved':'Save question'}">${HEART}</button></li>`}
+function renderLists(){
+ $('#savedN').textContent=saved.length;
+ $('#savedList').innerHTML=saved.length?saved.map(id=>item(byId[id])).join(''):'';
+ const e=$('#savedEmpty');if(e)e.remove();
+ if(!saved.length)$('#savedList').insertAdjacentHTML('afterend','<div class="empty" id="savedEmpty">No saved questions yet. Tap Save on any card or the heart in a list.</div>');
+ $('#copySaved').disabled=$('#clearSaved').disabled=!saved.length;
+ const term=$('#search').value.trim().toLowerCase();
+ const list=pool().filter(q=>!term||q.t.toLowerCase().includes(term));
+ $('#allList').innerHTML=list.length?list.map(q=>item(q)).join(''):'<div class="empty">No questions match. Try another word or topic.</div>';
+ $('#sList').innerHTML=lastSession.map((id,i)=>item(byId[id],i)).join('');
+}
+const TIME=[5,10,15,20,30,45,60],NUM=[3,5,8,10,12,15,20];
+function slider(){
+ const arr=sessionMode==='time'?TIME:NUM,v=arr[$('#sRange').value];
+ $('#sVal').innerHTML=sessionMode==='time'?`${v} <small>minutes · about ${Math.max(2,Math.round(v/3))} questions</small>`:`${v} <small>questions · about ${v*3} minutes</small>`;
+ $('#sTicks').innerHTML=arr.map(a=>`<span>${a}</span>`).join('');
+ $('#byTime').setAttribute('aria-pressed',sessionMode==='time');$('#byNum').setAttribute('aria-pressed',sessionMode==='num');
+}
+function generate(){
+ const arr=sessionMode==='time'?TIME:NUM,v=arr[$('#sRange').value];
+ let n=sessionMode==='time'?Math.max(2,Math.round(v/3)):v;
+ const ease=$('#ease').checked,src=ease?ALL.filter(q=>!cats.size||cats.has(q.c)):pool();
+ const p=shuffle(src.slice());n=Math.min(n,p.length);
+ let pick;
+ if(ease){
+  const order=['l','b','r'],per=order.map((d,i)=>Math.floor(n/order.length)+(i<n%order.length?1:0));
+  pick=[];order.forEach((d,i)=>{const g=p.filter(q=>q.d===d).slice(0,per[i]);pick.push(...g)});
+  if(pick.length<n)pick.push(...p.filter(q=>!pick.includes(q)).slice(0,n-pick.length));
+  pick.sort((a,b)=>order.indexOf(a.d)-order.indexOf(b.d));
+ }else pick=p.slice(0,n);
+ lastSession=pick.map(q=>q.id);$('#copyS').hidden=!pick.length;renderLists();
+ toast(pick.length+' questions ready');
+}
+async function copy(text,msg){try{await navigator.clipboard.writeText(text);toast(msg||'Copied')}catch(e){toast('Copy is not allowed here')}}
+const listText=ids=>ids.map((id,i)=>`${i+1}. ${byId[id].t}`).join('\n');
+function route(){
+ const v=(location.hash||'#draw').slice(1);const ok=['draw','session','saved','browse'].includes(v)?v:'draw';
+ document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!=='v-'+ok);
+ $('.stage').hidden=ok!=='draw';if(ok!=='draw')window.scrollTo(0,0);
+ document.querySelectorAll('nav a').forEach(a=>{if(a.dataset.v===ok)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+}
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button,.zone');if(!t)return;
+ if(t.classList.contains('zone'))return toggleDepth(t.dataset.d);
+ if(t.dataset.d)return toggleDepth(t.dataset.d);
+ if(t.dataset.c!==undefined){const c=t.dataset.c;if(!c)cats.clear();else cats.has(c)?cats.delete(c):cats.add(c);deck=[];chips();renderLists();return}
+ if(t.dataset.s)return toggleSave(t.dataset.s);
+ switch(t.id){
+  case 'next':case 'draw2':return draw();
+  case 'shuffle':hist=hist.slice(0,pos+1);deck=[];draw();return toast('Deck shuffled');
+  case 'pMinus':case 'pPlus':players=Math.min(8,Math.max(2,players+(t.id==='pPlus'?1:-1)));turn=0;store.set('players',players);renderNames();return renderTurn();
+  case 'start':return startPlay();
+  case 'editPlayers':return showSetup();
+  case 'clearNames':names=[];saveNames();renderNames();renderTurn();return toast('Names cleared');case 'prev':return back();
+  case 'save':if(hist[pos])toggleSave(hist[pos]);else toast('Draw a card first');return;
+  case 'copy':if(hist[pos])copy(byId[hist[pos]].t);return;
+  case 'byTime':sessionMode='time';return slider();case 'byNum':sessionMode='num';return slider();
+  case 'gen':return generate();
+  case 'copyS':return copy(listText(lastSession),'Session copied');
+  case 'copySaved':return copy(listText(saved),'Saved list copied');
+  case 'clearSaved':undoBuf=saved.slice();saved=[];store.set('saved',saved);$('#undo').hidden=false;renderLists();if(hist[pos])show(byId[hist[pos]]);return toast('Cleared');
+  case 'undo':if(undoBuf){saved=undoBuf;undoBuf=null;store.set('saved',saved);$('#undo').hidden=true;renderLists();if(hist[pos])show(byId[hist[pos]])}return;
+ }
+});
+document.addEventListener('keydown',e=>{
+ if(e.target.matches('input,button')||e.metaKey||e.ctrlKey)return;
+ if(location.hash&&location.hash!=='#draw')return;
+ if(e.key===' '||e.key==='ArrowRight'){e.preventDefault();draw()}else if(e.key==='ArrowLeft')back();else if(e.key.toLowerCase()==='s'&&hist[pos])toggleSave(hist[pos]);
+});
+$('#sRange').addEventListener('input',slider);
+$('#search').addEventListener('input',renderLists);
+$('#names').addEventListener('keydown',e=>{if(e.key==='Enter')startPlay()});
+$('#names').addEventListener('input',e=>{const i=+e.target.dataset.n;names[i]=e.target.value;saveNames();renderTurn()});
+window.addEventListener('hashchange',route);
+chips();slider();renderLists();route();renderNames();renderTurn();draw();
+let started=false;try{started=sessionStorage.getItem('rootwise-started')==='1'}catch(e){}
+if(started){$('#setup').hidden=true;$('#play').hidden=false}
+}
+</script>
+</body>
+</html>
